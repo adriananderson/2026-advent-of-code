@@ -1,4 +1,5 @@
 mod day01;
+mod day02;
 
 use std::env;
 use std::fmt::Display;
@@ -35,6 +36,7 @@ fn run() -> Result<(), String> {
 
     match day {
         1 => solve(day, sample, day01::part_one, day01::part_two),
+        2 => solve(day, sample, day02::part_one, day02::part_two),
         _ => Err(format!("Day {day} has no registered solver.")),
     }
 }
