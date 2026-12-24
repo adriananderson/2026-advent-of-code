@@ -1,5 +1,7 @@
 mod day01;
 mod day02;
+mod day11;
+mod day12;
 
 use std::env;
 use std::fmt::Display;
@@ -37,6 +39,12 @@ fn run() -> Result<(), String> {
     match day {
         1 => solve(day, sample, day01::part_one, day01::part_two),
         2 => solve(day, sample, day02::part_one, day02::part_two),
+        11 => solve(day, sample, day11::part_one, day11::part_two),
+        12 => {
+            let input = read_input(day, sample)?;
+            print_answer(1, day12::part_one(&input));
+            Ok(())
+        }
         _ => Err(format!("Day {day} has no registered solver.")),
     }
 }
@@ -47,17 +55,20 @@ fn solve<A: Display, B: Display>(
     part_one: impl FnOnce(&str) -> Option<A>,
     part_two: impl FnOnce(&str) -> Option<B>,
 ) -> Result<(), String> {
+    let input = read_input(day, sample)?;
+    print_answer(1, part_one(&input));
+    print_answer(2, part_two(&input));
+    Ok(())
+}
+
+fn read_input(day: u8, sample: bool) -> Result<String, String> {
     let directory = format!("day{day:02}");
     let suffix = if sample { "-test" } else { "" };
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join(&directory)
         .join(format!("{directory}{suffix}.txt"));
-    let input = fs::read_to_string(&path)
-        .map_err(|error| format!("Could not read {}: {error}", path.display()))?;
-
-    print_answer(1, part_one(&input));
-    print_answer(2, part_two(&input));
-    Ok(())
+    fs::read_to_string(&path)
+        .map_err(|error| format!("Could not read {}: {error}", path.display()))
 }
 
 fn print_answer(part: u8, answer: Option<impl Display>) {
