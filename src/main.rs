@@ -1,5 +1,13 @@
 mod day01;
 mod day02;
+mod day03;
+mod day04;
+mod day05;
+mod day06;
+mod day07;
+mod day08;
+mod day09;
+mod day10;
 mod day11;
 mod day12;
 
@@ -39,6 +47,15 @@ fn run() -> Result<(), String> {
     match day {
         1 => solve(day, sample, day01::part_one, day01::part_two),
         2 => solve(day, sample, day02::part_one, day02::part_two),
+        3 => solve(day, sample, day03::part_one, day03::part_two),
+        4 => solve(day, sample, day04::part_one, day04::part_two),
+        5 => solve(day, sample, day05::part_one, day05::part_two),
+        6 if sample => solve(day, sample, day06::part_one, day06::part_two_sample),
+        6 => solve(day, sample, day06::part_one, day06::part_two),
+        7 => solve(day, sample, day07::part_one, day07::part_two),
+        8 => solve(day, sample, day08::part_one, day08::part_two),
+        9 => solve(day, sample, day09::part_one, day09::part_two),
+        10 => solve(day, sample, day10::part_one, day10::part_two),
         11 => solve(day, sample, day11::part_one, day11::part_two),
         12 => {
             let input = read_input(day, sample)?;
